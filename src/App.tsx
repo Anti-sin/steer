@@ -297,7 +297,7 @@ export function App() {
       <div className="flex min-h-screen flex-col">
         <header
           id="home"
-          className="flex flex-wrap items-start justify-between gap-4 px-[clamp(20px,4.5vw,64px)]"
+          className="flex flex-col items-center gap-3 px-[clamp(20px,4.5vw,64px)] pt-5 sm:flex-row sm:items-start sm:justify-between sm:gap-4 sm:pt-0"
         >
           <a
             href="#home"
@@ -305,14 +305,14 @@ export function App() {
               e.preventDefault();
               handleNavigate('home');
             }}
-            className="font-condensed pt-4 text-[clamp(34px,3vw,44px)] font-bold leading-none tracking-[-0.02em] text-[#F1E7DA] sm:pt-5"
+            className="font-condensed text-[clamp(34px,3vw,44px)] font-bold leading-none tracking-[-0.02em] text-[#F1E7DA] sm:pt-5"
           >
             Steer
           </a>
 
           <nav
             aria-label="Primary navigation"
-            className="flex items-center gap-1 rounded-b-[32px] bg-[#F1E7DA] px-3 pt-3 pb-3 text-[15px] font-medium sm:rounded-b-[36px] sm:px-4 sm:pt-3.5 sm:pb-3.5 sm:text-[17px]"
+            className="flex items-center justify-center gap-1 rounded-full bg-[#F1E7DA] px-2.5 py-2 text-[15px] font-medium sm:rounded-t-none sm:rounded-b-[36px] sm:px-4 sm:pt-3.5 sm:pb-3.5 sm:text-[17px]"
           >
             <a
               href="#home"
@@ -348,12 +348,12 @@ export function App() {
           </nav>
         </header>
 
-        <main className="flex flex-1 flex-wrap items-center justify-between gap-8 px-[clamp(20px,4.5vw,64px)] pt-4 pb-8 lg:flex-nowrap lg:gap-12 lg:py-6">
-          <div className="flex min-w-0 flex-[1_1_320px] max-w-[660px] flex-col gap-5 lg:gap-6">
+        <main className="flex flex-1 flex-col items-center justify-center gap-9 px-[clamp(20px,4.5vw,64px)] pt-6 pb-10 sm:gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:py-6">
+          <div className="flex w-full min-w-0 max-w-[660px] flex-col gap-4 sm:gap-5 lg:flex-[1_1_320px] lg:gap-6">
             <h1
               className="font-condensed m-0 font-semibold tracking-[-0.025em] text-[#F1E7DA]"
               style={{
-                fontSize: 'clamp(44px, min(7.2vw, 11.2vh), 112px)',
+                fontSize: 'clamp(42px, min(7.2vw, 11.2vh), 112px)',
                 lineHeight: 0.92,
               }}
             >
@@ -366,10 +366,7 @@ export function App() {
             </p>
           </div>
 
-          <div
-            className="mx-auto w-full shrink-0 lg:mx-0"
-            style={{ maxWidth: 'min(42vw, 66vh, 560px)' }}
-          >
+          <div className="mx-auto w-full max-w-[min(68vw,34vh,280px)] shrink-0 sm:max-w-[min(48vw,46vh,380px)] lg:mx-0 lg:max-w-[min(42vw,66vh,560px)]">
             <ISTAnalogClock />
           </div>
         </main>
@@ -527,11 +524,12 @@ export function App() {
         className="h-[min(220vh,2000px)] bg-[#1C0508]"
       >
         <div className="sticky top-0 flex min-h-[min(100vh,900px)] items-center justify-center px-[clamp(20px,4.5vw,64px)] py-24 overflow-hidden">
+          {/* Desktop horizontal ribbon stroke */}
           <svg
             aria-hidden="true"
             viewBox="0 0 1440 900"
             preserveAspectRatio="xMidYMid slice"
-            className="pointer-events-none absolute inset-0 h-full w-full"
+            className="pointer-events-none absolute inset-0 hidden h-full w-full md:block"
             fill="none"
           >
             <path
@@ -539,6 +537,24 @@ export function App() {
               d="M-80 720 C 240 760, 460 640, 420 480 C 370 270, 130 330, 230 520 C 360 790, 860 860, 1100 640 C 1330 420, 1180 170, 1020 230 C 850 300, 1040 560, 1520 190"
               stroke="#7E2A31"
               strokeWidth="34"
+              strokeLinecap="round"
+              strokeDasharray="1 2"
+              style={{ strokeDashoffset: ribbonOffset }}
+            />
+          </svg>
+          {/* Mobile vertical sweeping ribbon stroke */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 430 900"
+            preserveAspectRatio="xMidYMid slice"
+            className="pointer-events-none absolute inset-0 block h-full w-full md:hidden"
+            fill="none"
+          >
+            <path
+              pathLength={1}
+              d="M-40 110 C 180 80, 390 190, 340 310 C 290 430, 60 360, 80 500 C 100 640, 370 600, 350 740 C 330 860, 120 820, -40 870"
+              stroke="#7E2A31"
+              strokeWidth="24"
               strokeLinecap="round"
               strokeDasharray="1 2"
               style={{ strokeDashoffset: ribbonOffset }}

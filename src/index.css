@@ -58,10 +58,17 @@
 /* Cream top-right tab nav links — subtle oval highlight */
 .steer-nav-link {
   color: #3d0c11;
-  padding: 9px 18px;
+  padding: 8px 14px;
   border-radius: 9999px;
   background-color: transparent;
   transition: background-color 0.25s ease;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .steer-nav-link {
+    padding: 9px 18px;
+  }
 }
 
 .steer-nav-link:hover {
