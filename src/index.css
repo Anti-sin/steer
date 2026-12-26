@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-oxblood: #3d0c11;
+  --color-oxblood-dial: #561a1f;
+  --color-oxblood-dark: #1c0508;
+  --color-oxblood-rule: #8b4a4d;
+  --color-cream: #f1e7da;
+  --color-blush: #dcc7bc;
+  --color-umber: #5e3a38;
+  --color-focus: #e9a23b;
+}
+
+@layer base {
+  html {
+    background-color: #3d0c11;
+    color: #f1e7da;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: #3d0c11;
+    color: #f1e7da;
+    overflow-x: hidden;
+  }
+
+  * {
+    scrollbar-width: none;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #e9a23b;
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: #e9a23b;
+    color: #1c0508;
+  }
+}
+
+/* Condensed variable font display treatment */
+.font-condensed {
+  font-stretch: 75%;
+}
+
+/* Cream top-right tab nav links — subtle oval highlight */
+.steer-nav-link {
+  color: #3d0c11;
+  padding: 9px 18px;
+  border-radius: 9999px;
+  background-color: transparent;
+  transition: background-color 0.25s ease;
+}
+
+.steer-nav-link:hover {
+  background-color: rgba(61, 12, 17, 0.07);
+}
+
+.steer-nav-link[aria-current="page"] {
+  background-color: rgba(61, 12, 17, 0.1);
+}
+
+/* Expandable collection cards */
+.steer-card {
+  flex: 1 1 0%;
+  min-width: 0;
+  transition: flex 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.steer-card.is-open {
+  flex: 2.8 1 0%;
+}
+
+.steer-card:focus-visible {
+  outline: 2px solid #e9a23b;
+  outline-offset: -4px;
+}
+
+/* Infinite marquee band */
+.steer-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: steer-run 24s linear infinite;
+}
+
+.steer-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes steer-run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Day with Steer hover-invert rows */
+.steer-row {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.steer-row:hover {
+  background-color: #f1e7da;
+  color: #3d0c11;
+}
+
+/* Footer CTA hover */
+.steer-cta {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.steer-cta:hover {
+  background-color: #f1e7da;
+  color: #1c0508;
+}
+
+/* Life of a watch dial rotation & text crossfade */
+.steer-turn {
+  transition: transform 0.8s cubic-bezier(0.3, 0.7, 0.1, 1);
+}
+
+.steer-say {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.steer-word {
+  transition: opacity 0.2s linear;
+}
+
+.steer-thumb:hover span,
+.steer-thumb:active span {
+  width: 8px;
+  background-color: #c9787c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steer-card,
+  .steer-turn,
+  .steer-say,
+  .steer-word {
+    transition: none;
+  }
+
+  .steer-marquee-track {
+    animation: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .steer-rail {
+    flex-direction: column;
+    height: auto !important;
+  }
+
+  .steer-card {
+    flex: none !important;
+    height: 180px;
+    transition: height 0.55s cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+
+  .steer-card.is-open {
+    height: 520px;
+  }
+}
